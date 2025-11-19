@@ -1,6 +1,5 @@
 package com.eventify.eventify.mapper;
 
-import com.eventify.eventify.config.MapstructConfig;
 import com.eventify.eventify.dto.request.EventCreateRequest;
 import com.eventify.eventify.dto.request.EventUpdateRequest;
 import com.eventify.eventify.dto.response.EventResponse;
