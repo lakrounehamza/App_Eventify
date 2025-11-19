@@ -2,6 +2,8 @@ package com.eventify.eventify.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -15,7 +17,9 @@ import java.util.UUID;
 public class Event {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @JdbcTypeCode(SqlTypes.CHAR)
+    @Column(length = 36, columnDefinition = "CHAR(36)")
     private UUID id;
 
     @Column(nullable = false, length = 200)
@@ -34,6 +38,7 @@ public class Event {
     private Integer capacity;
 
     @Column(name = "organizer_id", nullable = false)
+    @JdbcTypeCode(SqlTypes.CHAR)
     private UUID organizerId;
 
     @ManyToOne(fetch = FetchType.LAZY)
