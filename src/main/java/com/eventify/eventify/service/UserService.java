@@ -13,9 +13,18 @@ import java.util.UUID;
 
 public interface UserService {
     public UserResponse save(UserRegisterRequest userRequest);
+
     public UserResponse getEventById(UUID id);
-    public UserResponse update(UUID id , UserUpdateRequest userRequest);
-    public String  delete(UUID id);
+
+    public UserResponse findByEmail(String email);
+
+    public UUID getUserIdByEmail(String email);
+
+    public UserResponse update(UUID id, UserUpdateRequest userRequest);
+
+    public String delete(UUID id);
+
     public Page<UserResponse> getAll(Pageable pageable);
-    public UserResponse updateRole(UUID id , String role);
+
+    public UserResponse updateRole(UUID id, String role);
 }
