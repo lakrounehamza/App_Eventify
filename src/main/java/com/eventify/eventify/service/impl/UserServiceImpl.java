@@ -16,12 +16,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
 import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-public class UserServieImpl implements UserService {
+public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
@@ -30,9 +29,7 @@ public class UserServieImpl implements UserService {
     public UserResponse save(UserRegisterRequest userRequest) {
         User user = userMapper.toEntity(userRequest);
 
-        if (user.getRole() == null) {
-            user.setRole(Role.ROLE_USER);
-        }
+        user.setRole(Role.ROLE_USER);
 
         user.setPassword(passwordEncoder.encode(userRequest.getPassword()));
 
@@ -48,11 +45,24 @@ public class UserServieImpl implements UserService {
     }
 
     @Override
+    public UserResponse findByEmail(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new NotFoundException("Aucun utilisateur trouvé avec l'email " + email));
+        return userMapper.toResponse(user);
+    }
+
+    @Override
+    public UUID getUserIdByEmail(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new NotFoundException("Aucun utilisateur trouvé avec l'email " + email));
+        return user.getId();
+    }
+
+    @Override
     public UserResponse update(UUID id, UserUpdateRequest userRequest) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Aucun utilisateur trouvé avec l'id " + id));
 
-        // Mise à jour des champs si non vides
         if (userRequest.getEmail() != null && !userRequest.getEmail().trim().isEmpty()) {
             user.setEmail(userRequest.getEmail());
         }
@@ -92,7 +102,6 @@ public class UserServieImpl implements UserService {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Aucun utilisateur trouvé avec l'id " + id));
 
-        // Validation et mise à jour du rôle
         if (role != null && !role.trim().isEmpty()) {
             try {
                 Role newRole = Role.valueOf(role.trim().toUpperCase());
