@@ -1,6 +1,6 @@
 
 url: jdbc:mysql://localhost:3306/eventify
 username: root
-password: lakroune
+password:
 driver: com.mysql.cj.jdbc.Driver
 changeLogFile: src/main/resources/db/changeLog/db.changelog-master.yaml

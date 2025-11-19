@@ -10,4 +10,5 @@ databaseChangeLog:
       relativeToChangelogFile: true
 
 #  - include:
-#      file:  classpath:db/changeLog/v1.0.0/04-insert-admin-user.yaml
+#      file:  v1.0.0/04-insert-admin-user.yaml
+#      relativeToChangelogFile: true

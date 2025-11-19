@@ -4,10 +4,19 @@ databaseChangeLog:
       author: eventify-dev
       runAlways: false
       runOnChange: false
+      preConditions:
+        - onFail: MARK_RAN
+          not:
+            sqlCheck:
+              expectedResult: 1
+              sql: SELECT COUNT(*) FROM users WHERE email = 'admin@eventify.com'
       changes:
         - insert:
             tableName: users
             columns:
+              - column:
+                  name: id
+                  value: "550e8400-e29b-41d4-a716-446655440000"
               - column:
                   name: name
                   value: "Super Administrator"
@@ -16,7 +25,7 @@ databaseChangeLog:
                   value: "admin@eventify.com"
               - column:
                   name: password
-                  value: "admin123"
+                  value: "$2a$10$N9qo8uLOickgx2ZMRZoMyer5t0vC8K0XOjYdM1WQPQ0q2o0.2kLpC"
               - column:
                   name: role
                   value: "ROLE_ADMIN"

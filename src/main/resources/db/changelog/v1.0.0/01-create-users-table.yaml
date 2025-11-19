@@ -2,6 +2,11 @@
     - changeSet:
         id: 2025-11-19-001-create-users-table
         author: eventify-dev
+        preConditions:
+          - onFail: MARK_RAN
+            not:
+              tableExists:
+                tableName: users
         changes:
           - createTable:
               tableName: users
