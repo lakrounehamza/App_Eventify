@@ -11,11 +11,9 @@ import java.util.List;
 @Mapper(config = MapstructConfig.class)
 public interface RegistrationMapper {
 
-<<<<<<< HEAD
-     RegistrationResponse toResponse(Registration registration);
-=======
 
->>>>>>> Chehlaoui
+     RegistrationResponse toResponse(Registration registration);
+
 
     List<RegistrationResponse> toResponseList(List<Registration> registrations);
     Registration   toEntity(RegistrationCreateRequest request);
