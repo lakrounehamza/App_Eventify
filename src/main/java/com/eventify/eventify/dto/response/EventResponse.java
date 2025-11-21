@@ -6,19 +6,20 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class EventResponse {
-    private Long id;
+    private UUID id;
     private String title;
     private String description;
     private String location;
     private LocalDateTime dateTime;
     private Integer capacity;
-    private Long organizerId;
+    private UUID organizerId;
     private String organizerName;
     private int registeredCount;
 }

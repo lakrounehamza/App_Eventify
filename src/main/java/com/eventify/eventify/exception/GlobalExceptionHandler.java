@@ -20,7 +20,7 @@ public class GlobalExceptionHandler {
                 .stream()
                 .map(ObjectError::getDefaultMessage)
                 .collect(Collectors.joining(", "));
-        response.setError(errors);
+//        response.setError(errors);
         response.setStatus(400);
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }

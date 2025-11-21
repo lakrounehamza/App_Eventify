@@ -9,6 +9,7 @@ import com.eventify.eventify.mapper.RegistrationMapper;
 import com.eventify.eventify.repository.RegistrationRepository;
 import com.eventify.eventify.service.RegistrationService;
 import lombok.Data;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -19,12 +20,11 @@ import java.util.stream.Collectors;
 
 
 @Service
-@Data
+@RequiredArgsConstructor
 public class RegistrationServiceImpl implements RegistrationService {
 
     private final RegistrationMapper registrationMapper;
     private final RegistrationRepository registrationRepository;
-    private final RegistrationService registrationService;
 
     @Override
     public RegistrationResponse save(RegistrationCreateRequest registrationRequest) {

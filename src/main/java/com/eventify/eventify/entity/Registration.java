@@ -25,10 +25,10 @@ public class Registration {
     private UUID eventId;
 
     @Column(name = "registered_at", updatable = false)
-    private LocalDateTime registeredAt = LocalDateTime.now();
+    private LocalDateTime registeredAt ;
 
     @Column(nullable = false, length = 20)
-    private String status = "REGISTERED"; // REGISTERED, CANCELLED, ATTENDED, etc.
+    private String status ;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", insertable = false, updatable = false)

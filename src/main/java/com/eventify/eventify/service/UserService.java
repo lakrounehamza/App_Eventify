@@ -5,6 +5,7 @@ import com.eventify.eventify.dto.request.UserRegisterRequest;
 import com.eventify.eventify.dto.request.UserUpdateRequest;
 import com.eventify.eventify.dto.response.RegistrationResponse;
 import com.eventify.eventify.dto.response.UserResponse;
+import com.eventify.eventify.entity.Role;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -16,4 +17,5 @@ public interface UserService {
     public UserResponse update(UUID id , UserUpdateRequest userRequest);
     public String  delete(UUID id);
     public Page<UserResponse> getAll(Pageable pageable);
+    public UserResponse updateRole(UUID id , String role);
 }

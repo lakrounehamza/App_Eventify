@@ -6,16 +6,17 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class RegistrationResponse {
-    private Long id;
-    private Long userId;
+    private UUID id;
+    private UUID userId;
     private String userName;
-    private Long eventId;
+    private UUID eventId;
     private String eventTitle;
     private LocalDateTime registeredAt;
     private String status;

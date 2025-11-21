@@ -8,11 +8,9 @@ import org.mapstruct.*;
 
 import java.util.List;
 
-@Mapper(config = MapstructConfig.class)
+@Mapper(componentModel = "spring")
 public interface RegistrationMapper {
 
      RegistrationResponse toResponse(Registration registration);
-
-    List<RegistrationResponse> toResponseList(List<Registration> registrations);
-    Registration   toEntity(RegistrationCreateRequest request);
+     Registration   toEntity(RegistrationCreateRequest request);
 }
